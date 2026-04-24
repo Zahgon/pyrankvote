@@ -59,24 +59,12 @@ class Ballot:
 
     @staticmethod
     def _is_duplicates(ranked_candidates) -> bool:
-        return len(set(ranked_candidates)) != len(ranked_candidates)
+        pass
 
     @staticmethod
     def _is_all_candidate_objects(objects) -> bool:
-        for obj in objects:
-            if not Ballot._is_candidate_object(obj):
-                return False
-
-        # If all objects are Candidate-objects
-        return True
+        pass
 
     @staticmethod
     def _is_candidate_object(obj) -> bool:
-        if obj.__class__ is Candidate:
-            return True
-
-        is_candidate_like = all(
-            [hasattr(obj, "name"), hasattr(obj, "__hash__"), hasattr(obj, "__eq__")]
-        )
-
-        return is_candidate_like
+        pass

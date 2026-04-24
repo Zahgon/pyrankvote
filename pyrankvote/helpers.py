@@ -82,7 +82,7 @@ class CandidateVoteCount:
 
     @property
     def is_in_race(self) -> bool:
-        return self.status == CandidateStatus.Hopeful
+        pass
 
     def as_candidate_result(self) -> CandidateResult:
         return CandidateResult(self.candidate, self.number_of_votes, self.status)
@@ -270,10 +270,7 @@ class ElectionManager:
 
     def get_number_of_non_exhausted_votes(self):
         """Returns number of votes excluding blank and exhausted ballots"""
-        return (
-            len(self._ballots) * self._number_of_votes_pr_voter
-            - self._number_of_blank_votes
-        )
+        pass
 
     def get_number_of_non_exhausted_ballots(self):
         """Returns number of ballots excluding blank and exhausted ballots"""
@@ -301,19 +298,10 @@ class ElectionManager:
         return candidates
 
     def get_candidate_with_least_votes_in_race(self) -> Candidate:
-        if len(self._candidates_in_race) == 0:
-            raise NoCandidatesLeftInRaceError("No candidates left in race")
-
-        candidate_with_least_votes = self._candidates_in_race[-1].candidate
-        return candidate_with_least_votes
+        pass
 
     def get_candidates_with_more_than_x_votes(self, x: int) -> List[Candidate]:
-        candidates = [
-            candidate_vc.candidate
-            for candidate_vc in self._candidates_in_race
-            if round(candidate_vc.number_of_votes, 4) > round(x, 4)
-        ]
-        return candidates
+        pass
 
     def get_results(self) -> RoundResult:
         candidates_vc: List[CandidateVoteCount] = []
@@ -354,35 +342,7 @@ class ElectionManager:
     def _cmp_candidate_vote_counts(
         self, candidate1_vc: CandidateVoteCount, candidate2_vc: CandidateVoteCount
     ) -> int:
-        c1_votes: float = candidate1_vc.number_of_votes
-        c2_votes: float = candidate2_vc.number_of_votes
-
-        if not almost_equal(c1_votes, c2_votes):
-            if c1_votes > c2_votes:
-                return -1
-            else:
-                return 1
-
-        # If equal number of votes
-        else:
-            if (
-                self._compare_method_if_equal
-                == CompareMethodIfEqual.MostSecondChoiceVotes
-            ):
-                # Choose candidate with most second choices (or third, forth and so on) (default)
-                if self._candidate1_has_most_second_choices(
-                    candidate1_vc, candidate2_vc, x=1
-                ):
-                    return -1
-                else:
-                    return 1
-
-            if self._compare_method_if_equal == CompareMethodIfEqual.Random:
-                # Choose randomly
-                return random.choice([1, -1])
-
-            else:
-                raise SystemError("Compare method unknown/not implemented.")
+        pass
 
     def _candidate1_has_most_second_choices(
         self,
@@ -390,28 +350,7 @@ class ElectionManager:
         candidate2_vc: CandidateVoteCount,
         x: int,
     ) -> bool:
-        if x >= self._number_of_candidates:
-            return random.choice([True, False])
-
-        votes_candidate1: int = 0
-        votes_candidate2: int = 0
-
-        for ballot in self._ballots:
-            candidate = self._get_ballot_candidate_nr_x_in_race_or_none(ballot, x)
-
-            if candidate == candidate1_vc.candidate:
-                votes_candidate1 += 1
-            elif candidate == candidate2_vc.candidate:
-                votes_candidate2 += 1
-            elif candidate is None:
-                pass  # Zero votes
-
-        if votes_candidate1 == votes_candidate2:
-            return self._candidate1_has_most_second_choices(
-                candidate1_vc, candidate2_vc, x + 1
-            )
-        else:
-            return votes_candidate1 > votes_candidate2
+        pass
 
 
 class ElectionResults:
@@ -437,13 +376,7 @@ class ElectionResults:
         self.rounds.append(round_)
 
     def get_winners(self) -> List[Candidate]:
-        last_round = self.rounds[-1]
-        winner_candidates = [
-            candidate_result.candidate
-            for candidate_result in last_round.candidate_results
-            if candidate_result.status == CandidateStatus.Elected
-        ]
-        return winner_candidates
+        pass
 
     def __repr__(self) -> str:
         return "<ElectionResults(%i rounds)>" % len(self.rounds)
